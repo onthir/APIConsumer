@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    @model JsonTableViewModel
+
+}
+@if (!string.IsNullOrWhiteSpace(Model?.Error))
+{
+    <div style="color: red; margin-top: 10px;">
+        @Model.Error
+    </div>
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to </h1>
+
+    <form method="post" asp-action="RetrieveData" asp-controller="APIReader">
+        <label>API Reader</label>
+        <input type="text" name="apiEndpoint"/>
+        <button>Submit</button>
+    </form>
+
+    @if (Model?.Columns != null && Model.Columns.Count > 0)
+    {
+        <table border="1" cellpadding="6" cellspacing="0" style="margin-top: 15px; width: 100%;">
+            <thead>
+                <tr>
+                    @foreach (var col in Model.Columns)
+                    {
+                        <th>@col</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var col in Model.Columns)
+                        {
+                            <td>
+                                @(row.TryGetValue(col, out var value) ? value : "")
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
